@@ -19,6 +19,7 @@ export default function BirthdayApp() {
   const [loading, setLoading] = useState(true);
   const [soundOn, setSoundOn] = useState(false);
   const [confetti, setConfetti] = useState(false);
+  const [finalUnlocked, setFinalUnlocked] = useState(false);
   const audioRef = useRef<AudioContext | null>(null);
   const gainRef = useRef<GainNode | null>(null);
 
@@ -105,14 +106,14 @@ export default function BirthdayApp() {
 
       {confetti ? <ElegantConfetti /> : null}
 
-      <main className="app-scroll">
+      <main className={`app-scroll ${finalUnlocked ? "app-scroll-final-unlocked" : ""}`}>
         <Hero name={siteConfig.name} />
         <Traits />
         <Magazine name={siteConfig.name} />
         <Letter name={siteConfig.name} signature={siteConfig.signature} text={siteConfig.letter} />
         <Stars compliments={compliments} />
         <WishGenerator wishes={wishes} />
-        <Footer />
+        <Footer onUnlockScroll={() => setFinalUnlocked(true)} />
       </main>
     </>
   );

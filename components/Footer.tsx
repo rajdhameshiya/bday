@@ -14,7 +14,11 @@ const secondMessage =
 
 type Stage = "ready" | "holding" | "released" | "complete";
 
-export default function Footer() {
+type FooterProps = {
+  onUnlockScroll?: () => void;
+};
+
+export default function Footer({ onUnlockScroll }: FooterProps) {
   const reduceMotion = useReducedMotion();
   const [stage, setStage] = useState<Stage>("ready");
   const [progress, setProgress] = useState(0);
@@ -99,6 +103,7 @@ export default function Footer() {
     clearHold();
     setProgress(1);
     setStage("complete");
+    onUnlockScroll?.();
     navigator.vibrate?.([18, 30, 24]);
   };
 
@@ -135,7 +140,7 @@ export default function Footer() {
     window.setTimeout(() => setStage("ready"), 1100);
   };
 
-  const isUnlocked = answered;
+  const isUnlocked = stage === "complete";
 
   return (
     <section

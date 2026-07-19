@@ -55,6 +55,11 @@ a {
     linear-gradient(180deg, #07070c 0%, #090812 45%, #050509 100%);
 }
 
+.app-scroll-final-unlocked {
+  scroll-snap-type: none;
+  overscroll-behavior-y: auto;
+}
+
 .section-screen {
   min-height: 100svh;
   scroll-snap-align: start;
