@@ -327,26 +327,170 @@ a {
   backdrop-filter: blur(20px);
 }
 
-.final-line {
-  margin-top: 1.2rem;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 1.45rem;
-  line-height: 1.45;
-}
-
-.final-glow {
-  position: absolute;
-  inset: 20% 12%;
-  border-radius: 999px;
-  background: radial-gradient(circle, rgba(243, 183, 204, 0.18), transparent 64%);
-  filter: blur(24px);
-}
-
 .line-clamp-\[6\] {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 6;
+}
+
+.final-section {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 22%, rgba(146, 215, 255, 0.12), transparent 24rem),
+    radial-gradient(circle at 20% 82%, rgba(184, 167, 255, 0.12), transparent 18rem),
+    linear-gradient(180deg, #04050b 0%, #070712 55%, #020308 100%);
+  transition: background 900ms ease;
+}
+
+.final-section-complete {
+  background:
+    radial-gradient(circle at 50% 44%, rgba(246, 213, 139, 0.28), transparent 18rem),
+    radial-gradient(circle at 50% 38%, rgba(243, 183, 204, 0.34), transparent 24rem),
+    linear-gradient(180deg, #07040a 0%, #090711 58%, #020308 100%);
+}
+
+.final-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.78) 0 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(246, 213, 139, 0.68) 0 1px, transparent 1.5px);
+  background-position: 0 0, 42px 56px;
+  background-size: 116px 138px, 172px 194px;
+  opacity: 0.26;
+  animation: finalStarDrift 54s linear infinite;
+}
+
+.final-aurora {
+  position: absolute;
+  inset: 18% -35% auto;
+  height: 32rem;
+  background: radial-gradient(ellipse, rgba(243, 183, 204, 0.16), rgba(246, 213, 139, 0.08) 38%, transparent 70%);
+  filter: blur(30px);
+  transform: translate3d(0, 0, 0);
+  animation: auroraBreath 7s ease-in-out infinite;
+}
+
+.final-particle-canvas {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  height: 100%;
+  width: 100%;
+}
+
+.hold-heart {
+  position: relative;
+  display: grid;
+  height: min(42vw, 11rem);
+  width: min(42vw, 11rem);
+  min-height: 9.2rem;
+  min-width: 9.2rem;
+  margin-inline: auto;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 2.4rem;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.045)),
+    rgba(255, 255, 255, 0.045);
+  box-shadow:
+    0 26px 90px rgba(0, 0, 0, 0.44),
+    0 0 70px rgba(243, 183, 204, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: white;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.hold-heart-active {
+  animation: heartPulse 1s ease-in-out infinite;
+}
+
+.heart-fill {
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+  background:
+    radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.42), transparent 34%),
+    linear-gradient(180deg, rgba(246, 213, 139, 0.88), rgba(243, 183, 204, 0.96));
+  transition: transform 120ms linear;
+}
+
+.heart-glyph {
+  position: relative;
+  z-index: 1;
+  transform: translateY(-0.1rem);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: min(28vw, 7.5rem);
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow:
+    0 0 26px rgba(255, 255, 255, 0.34),
+    0 0 44px rgba(243, 183, 204, 0.42);
+  mix-blend-mode: screen;
+}
+
+.heart-shine {
+  position: absolute;
+  inset: 10%;
+  border-radius: 2rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), transparent 34%);
+  opacity: 0.58;
+}
+
+.final-message-panel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 2rem;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(246, 213, 139, 0.12), transparent 16rem),
+    rgba(255, 255, 255, 0.06);
+  padding: 1.25rem;
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.final-caret {
+  display: inline-block;
+  height: 1.1rem;
+  width: 0.42rem;
+  margin-left: 0.12rem;
+  transform: translateY(0.16rem);
+  border-radius: 999px;
+  background: rgba(246, 213, 139, 0.9);
+  animation: blink 0.9s steps(2) infinite;
+}
+
+.secret-button,
+.answer-button {
+  min-height: 3.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+  padding: 0.85rem 1.1rem;
+  color: #090910;
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: 0 18px 58px rgba(243, 183, 204, 0.18);
+}
+
+.answer-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  line-height: 1.2;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 @keyframes driftStars {
@@ -356,6 +500,21 @@ a {
 
 @keyframes blink {
   50% { opacity: 0; }
+}
+
+@keyframes finalStarDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-140px, 160px, 0); }
+}
+
+@keyframes auroraBreath {
+  0%, 100% { opacity: 0.54; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.05); }
+}
+
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
 }
 
 @media (min-width: 720px) {
@@ -417,6 +576,10 @@ a {
     margin-top: 0.45rem;
     font-size: 0.78rem;
     line-height: 1.35;
+  }
+
+  .final-message-panel {
+    padding: 1.65rem;
   }
 }
 
