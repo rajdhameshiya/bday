@@ -383,6 +383,26 @@ a {
   width: 100%;
 }
 
+.final-content {
+  min-height: 100svh;
+  max-height: 100svh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-top: calc(env(safe-area-inset-top) + 1.25rem);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 1.25rem);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.final-content::-webkit-scrollbar {
+  display: none;
+}
+
+.final-content-complete {
+  justify-content: flex-start;
+}
+
 .hold-heart {
   position: relative;
   display: grid;
@@ -448,14 +468,20 @@ a {
 
 .final-message-panel {
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 2rem;
+  border-radius: 1.5rem;
   background:
     radial-gradient(circle at 50% 0%, rgba(246, 213, 139, 0.12), transparent 16rem),
     rgba(255, 255, 255, 0.06);
-  padding: 1.25rem;
+  padding: 1rem;
   box-shadow: 0 24px 90px rgba(0, 0, 0, 0.42);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
+}
+
+.final-typewriter {
+  min-height: min(43svh, 16rem);
+  font-size: 0.96rem;
+  line-height: 1.5rem;
 }
 
 .final-caret {
@@ -471,15 +497,19 @@ a {
 
 .secret-button,
 .answer-button {
-  min-height: 3.35rem;
+  min-height: 3rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.92);
-  padding: 0.85rem 1.1rem;
+  padding: 0.75rem 1rem;
   color: #090910;
   font-size: 0.95rem;
   font-weight: 700;
   box-shadow: 0 18px 58px rgba(243, 183, 204, 0.18);
+}
+
+.final-answer-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .answer-button {
@@ -489,8 +519,55 @@ a {
   background: rgba(255, 255, 255, 0.1);
   color: white;
   line-height: 1.2;
+  min-width: 0;
+  overflow-wrap: anywhere;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+}
+
+@media (max-height: 740px) {
+  .hold-heart {
+    height: 8.3rem;
+    width: 8.3rem;
+    min-height: 8.3rem;
+    min-width: 8.3rem;
+    border-radius: 2rem;
+  }
+
+  .heart-glyph {
+    font-size: 6.2rem;
+  }
+
+  .final-message-panel {
+    padding: 0.85rem;
+  }
+
+  .final-typewriter {
+    min-height: min(38svh, 13rem);
+    font-size: 0.9rem;
+    line-height: 1.34rem;
+  }
+
+  .secret-button,
+  .answer-button {
+    min-height: 2.8rem;
+    font-size: 0.86rem;
+    padding: 0.65rem 0.8rem;
+  }
+}
+
+@media (max-width: 370px) {
+  .final-content {
+    padding-inline: 1rem;
+  }
+
+  .final-answer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .final-message-panel {
+    border-radius: 1.25rem;
+  }
 }
 
 @keyframes driftStars {
@@ -580,6 +657,19 @@ a {
 
   .final-message-panel {
     padding: 1.65rem;
+    border-radius: 2rem;
+  }
+
+  .final-content {
+    justify-content: center;
+    padding-top: calc(env(safe-area-inset-top) + 2rem);
+    padding-bottom: calc(env(safe-area-inset-bottom) + 2rem);
+  }
+
+  .final-typewriter {
+    min-height: 18rem;
+    font-size: 1.08rem;
+    line-height: 1.75rem;
   }
 }
 

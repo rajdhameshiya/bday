@@ -142,7 +142,7 @@ export default function Footer() {
       <div className="final-stars" aria-hidden="true" />
       <div className="final-aurora" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto flex min-h-svh w-full max-w-md flex-col items-center justify-center px-5 py-[calc(env(safe-area-inset-top)+2rem)] text-center">
+      <div className={`final-content relative z-10 mx-auto flex w-full max-w-md flex-col items-center px-5 text-center ${stage === "complete" ? "final-content-complete" : "justify-center"}`}>
         <AnimatePresence mode="wait">
           {stage !== "complete" ? (
             <motion.div
@@ -185,15 +185,15 @@ export default function Footer() {
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               transition={{ duration: 0.7 }}
             >
-              <Sparkles className="mx-auto mb-5 h-7 w-7 text-[#f6d58b]" />
-              <p className="min-h-[18rem] whitespace-pre-line text-left text-[1.08rem] leading-7 text-white/82">
+              <Sparkles className="mx-auto mb-4 h-6 w-6 text-[#f6d58b]" />
+              <p className="final-typewriter whitespace-pre-line text-left text-white/82">
                 {typed}
                 {!showBirthday ? <span className="final-caret" /> : null}
               </p>
               <AnimatePresence>
                 {showBirthday ? (
                   <motion.p
-                    className="mt-7 text-center text-3xl font-semibold text-white"
+                    className="mt-5 text-center text-2xl font-semibold text-white"
                     initial={{ opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
@@ -206,7 +206,7 @@ export default function Footer() {
               <AnimatePresence>
                 {showSecretButton && !showSecret ? (
                   <motion.button
-                    className="secret-button mt-8"
+                    className="secret-button mt-5"
                     type="button"
                     onClick={() => setShowSecret(true)}
                     initial={{ opacity: 0, y: 16 }}
@@ -221,14 +221,14 @@ export default function Footer() {
               <AnimatePresence>
                 {showSecret ? (
                   <motion.div
-                    className="mt-8"
+                    className="mt-5"
                     initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                   >
-                    <p className="text-lg leading-7 text-white/86">I may have built this just to make you smile.</p>
+                    <p className="text-base leading-6 text-white/86">I may have built this just to make you smile.</p>
                     {!answered ? (
-                      <div className="mt-5 grid grid-cols-2 gap-3">
+                      <div className="final-answer-grid mt-4 grid gap-2.5">
                         {["😊 You did", "❤️ You definitely did"].map((label) => (
                           <motion.button
                             key={label}
@@ -243,7 +243,7 @@ export default function Footer() {
                       </div>
                     ) : (
                       <motion.p
-                        className="mt-6 rounded-3xl border border-white/12 bg-white/[0.08] p-4 text-base font-semibold text-white shadow-2xl backdrop-blur-2xl"
+                        className="mt-4 rounded-3xl border border-white/12 bg-white/[0.08] p-3 text-base font-semibold text-white shadow-2xl backdrop-blur-2xl"
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                       >
