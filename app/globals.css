@@ -352,6 +352,10 @@ a {
     linear-gradient(180deg, #07040a 0%, #090711 58%, #020308 100%);
 }
 
+.final-section-unlocked {
+  overflow: visible;
+}
+
 .final-stars {
   position: absolute;
   inset: 0;
@@ -401,6 +405,13 @@ a {
 
 .final-content-complete {
   justify-content: flex-start;
+}
+
+.final-content-unlocked {
+  max-height: none;
+  overflow: visible;
+  overscroll-behavior-y: auto;
+  touch-action: pan-y;
 }
 
 .hold-heart {

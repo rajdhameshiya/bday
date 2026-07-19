@@ -135,14 +135,20 @@ export default function Footer() {
     window.setTimeout(() => setStage("ready"), 1100);
   };
 
+  const isUnlocked = answered;
+
   return (
-    <section className={`section-screen final-section ${stage === "complete" ? "final-section-complete" : ""}`}>
+    <section
+      className={`section-screen final-section ${stage === "complete" ? "final-section-complete" : ""} ${isUnlocked ? "final-section-unlocked" : ""}`}
+    >
       <FinalParticles active={stage === "holding"} burst={stage === "complete"} />
 
       <div className="final-stars" aria-hidden="true" />
       <div className="final-aurora" aria-hidden="true" />
 
-      <div className={`final-content relative z-10 mx-auto flex w-full max-w-md flex-col items-center px-5 text-center ${stage === "complete" ? "final-content-complete" : "justify-center"}`}>
+      <div
+        className={`final-content relative z-10 mx-auto flex w-full max-w-md flex-col items-center px-5 text-center ${stage === "complete" ? "final-content-complete" : "justify-center"} ${isUnlocked ? "final-content-unlocked" : ""}`}
+      >
         <AnimatePresence mode="wait">
           {stage !== "complete" ? (
             <motion.div
