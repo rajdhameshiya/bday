@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import BirthdayApp from "@/components/BirthdayApp";
 
 export const metadata: Metadata = {
-  title: "Happy Birthday | A luminous story",
-  description:
-    "A premium interactive birthday journey celebrating an extraordinary person.",
+  title: "Happy Birthday Manali",
+  description: "To the beautiful person out there",
 };
 
 export default function Home() {
