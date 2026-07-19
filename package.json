@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "vercel-build": "next build && node -e \"const fs=require('fs'); if(!fs.existsSync('.next')){throw new Error('Next build completed but .next was not created')} console.log('Verified .next output for Vercel')\"",
     "start": "next start",
     "test": "npm run build",
     "lint": "eslint . --ignore-pattern .next --ignore-pattern dist --ignore-pattern .wrangler"
