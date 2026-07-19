@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="900" viewBox="0 0 720 900">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#92d7ff"/><stop offset=".42" stop-color="#232941"/><stop offset="1" stop-color="#06060a"/></linearGradient><filter id="b"><feGaussianBlur stdDeviation="40"/></filter></defs>
-  <rect width="720" height="900" fill="url(#g)"/><circle cx="540" cy="665" r="230" fill="#f6d58b" opacity=".18" filter="url(#b)"/><circle cx="208" cy="202" r="150" fill="#fff" opacity=".2" filter="url(#b)"/><path d="M142 756c92-150 332-150 438 0" fill="#fff" opacity=".16"/><circle cx="360" cy="360" r="120" fill="#fff" opacity=".18"/><text x="48" y="92" fill="#fff" font-family="Inter,Arial" font-size="30" font-weight="700">Photo 04</text>
-</svg>

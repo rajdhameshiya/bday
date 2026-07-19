@@ -160,25 +160,6 @@ a {
     linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.045));
 }
 
-.polaroid-card {
-  border-radius: 1.35rem;
-  background: linear-gradient(180deg, #fffaf4, #f3ece2);
-  padding: 0.78rem 0.78rem 1.2rem;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
-}
-
-.icon-button {
-  display: grid;
-  height: 3rem;
-  width: 3rem;
-  place-items: center;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.075);
-  color: white;
-  backdrop-filter: blur(18px);
-}
-
 .magazine-cover {
   position: relative;
   min-height: 23rem;
@@ -186,6 +167,9 @@ a {
   border-radius: 1.7rem;
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 22px 80px rgba(0, 0, 0, 0.35);
+  background:
+    radial-gradient(circle at 65% 18%, rgba(246, 213, 139, 0.24), transparent 9rem),
+    linear-gradient(150deg, rgba(243, 183, 204, 0.2), rgba(146, 215, 255, 0.12) 42%, rgba(255, 255, 255, 0.04));
 }
 
 .magazine-cover::after {
@@ -204,6 +188,49 @@ a {
   font-size: 1.35rem;
   font-weight: 700;
   line-height: 1;
+}
+
+.magazine-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.magazine-art::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(180deg, black, transparent 70%);
+  opacity: 0.32;
+}
+
+.magazine-moon {
+  position: absolute;
+  right: 1.3rem;
+  top: 1.4rem;
+  height: 5.8rem;
+  width: 5.8rem;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #f6d58b 58%, rgba(246, 213, 139, 0.12));
+  box-shadow: 0 0 60px rgba(246, 213, 139, 0.38);
+}
+
+.magazine-silhouette {
+  position: absolute;
+  bottom: -0.5rem;
+  left: 50%;
+  height: 19rem;
+  width: 11.5rem;
+  transform: translateX(-50%);
+  border-radius: 999px 999px 2rem 2rem;
+  background:
+    radial-gradient(circle at 50% 22%, rgba(255, 255, 255, 0.22) 0 3.2rem, transparent 3.25rem),
+    linear-gradient(180deg, transparent 0 5.1rem, rgba(255, 255, 255, 0.16) 5.2rem, rgba(255, 255, 255, 0.04));
+  filter: drop-shadow(0 24px 60px rgba(0, 0, 0, 0.32));
 }
 
 .mag-card {
@@ -276,14 +303,6 @@ a {
   border-radius: 999px;
   background: radial-gradient(circle, rgba(243, 183, 204, 0.18), transparent 64%);
   filter: blur(24px);
-}
-
-.no-scrollbar {
-  scrollbar-width: none;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
 }
 
 .line-clamp-\[6\] {

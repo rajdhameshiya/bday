@@ -3,14 +3,14 @@
 import { motion } from "framer-motion";
 import { Compass, Flame, Gem, HandHeart, Heart, Rocket, Shield, Sparkles } from "lucide-react";
 import { traits } from "@/data/siteConfig";
-import { SectionHeading } from "./Gallery";
+import SectionHeading from "./SectionHeading";
 
 const icons = { sparkles: Sparkles, shield: Shield, heart: Heart, compass: Compass, gem: Gem, flame: Flame, rocket: Rocket, handHeart: HandHeart };
 
 export default function Traits() {
   return (
-    <section className="section-screen px-4 py-[calc(env(safe-area-inset-top)+1.2rem)]">
-      <SectionHeading kicker="chapter two" title="The Things That Make You... You" copy="Eight small windows into the person everyone is lucky to know." />
+    <section id="traits" className="section-screen px-4 py-[calc(env(safe-area-inset-top)+1.2rem)]">
+      <SectionHeading kicker="chapter one" title="The Things That Make You... You" copy="Eight small windows into the person everyone is lucky to know." />
       <div className="mx-auto mt-6 grid max-w-md grid-cols-2 gap-3">
         {traits.map((trait, index) => {
           const Icon = icons[trait.icon as keyof typeof icons];

@@ -3,11 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Heart, Volume2, VolumeX } from "lucide-react";
-import { galleryPhotos, siteConfig } from "@/data/siteConfig";
+import { siteConfig } from "@/data/siteConfig";
 import compliments from "@/data/compliments.json";
 import wishes from "@/data/wishes.json";
 import Hero from "./Hero";
-import Gallery from "./Gallery";
 import Traits from "./Traits";
 import Magazine from "./Magazine";
 import Letter from "./Letter";
@@ -108,7 +107,6 @@ export default function BirthdayApp() {
 
       <main className="app-scroll">
         <Hero name={siteConfig.name} />
-        <Gallery photos={galleryPhotos} />
         <Traits />
         <Magazine name={siteConfig.name} />
         <Letter name={siteConfig.name} signature={siteConfig.signature} text={siteConfig.letter} />

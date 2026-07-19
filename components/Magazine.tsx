@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { Award, Crown, Smile } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -22,7 +21,10 @@ export default function Magazine({ name }: { name: string }) {
         </motion.div>
         <div className="grid grid-cols-[1.05fr_.95fr] gap-3">
           <motion.div className="magazine-cover" initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-            <Image src="/photos/photo-10.svg" alt={`Portrait placeholder for ${name}`} width={720} height={980} loading="lazy" className="h-full w-full object-cover" sizes="55vw" />
+            <div className="magazine-art" aria-hidden="true">
+              <div className="magazine-moon" />
+              <div className="magazine-silhouette" />
+            </div>
             <span>{name}</span>
           </motion.div>
           <div ref={ref} className="grid gap-3">

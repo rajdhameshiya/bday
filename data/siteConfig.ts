@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: "Her Name",
+  name: "Manali",
   signature: "Someone who genuinely admires you.",
   colors: {
     ink: "#f8fafc",
@@ -8,7 +8,7 @@ export const siteConfig = {
     violet: "#b8a7ff",
     sky: "#92d7ff",
   },
-  letter: `Dear Her Name,
+  letter: `Dear Manali,
 
 Some people leave impressions.
 
@@ -26,19 +26,6 @@ Keep choosing yourself.
 
 Happy Birthday.`,
 };
-
-export const galleryPhotos = [
-  { src: "/photos/photo-01.svg", alt: "A luminous memory placeholder", caption: "The quiet kind of magic that stays with people." },
-  { src: "/photos/photo-02.svg", alt: "A warm portrait placeholder", caption: "A laugh bright enough to change the room." },
-  { src: "/photos/photo-03.svg", alt: "A cinematic memory placeholder", caption: "Proof that softness and strength can belong together." },
-  { src: "/photos/photo-04.svg", alt: "A soft evening placeholder", caption: "The little moments that become favorite chapters." },
-  { src: "/photos/photo-05.svg", alt: "A glowing city placeholder", caption: "Main character energy, even on ordinary days." },
-  { src: "/photos/photo-06.svg", alt: "A dreamy sky placeholder", caption: "The kind of presence people remember." },
-  { src: "/photos/photo-07.svg", alt: "A bright celebration placeholder", caption: "A reminder that joy looks beautiful on you." },
-  { src: "/photos/photo-08.svg", alt: "A graceful silhouette placeholder", caption: "Always becoming, always unmistakably yourself." },
-  { src: "/photos/photo-09.svg", alt: "A golden memory placeholder", caption: "A year of courage, captured in a frame." },
-  { src: "/photos/photo-10.svg", alt: "A moonlit portrait placeholder", caption: "Some people carry light. You do it naturally." },
-];
 
 export const traits = [
   {

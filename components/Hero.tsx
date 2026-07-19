@@ -10,7 +10,7 @@ export default function Hero({ name }: { name: string }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 90]);
 
-  const begin = () => document.getElementById("gallery")?.scrollIntoView({ behavior: "smooth" });
+  const begin = () => document.getElementById("traits")?.scrollIntoView({ behavior: "smooth" });
 
   return (
     <section ref={ref} className="section-screen hero-section overflow-hidden">
