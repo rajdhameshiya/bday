@@ -16,7 +16,7 @@ export default function WishGenerator({ wishes }: { wishes: string[] }) {
           <div className="mb-8 inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-[#f6d58b]">
             <WandSparkles className="h-5 w-5" />
           </div>
-          <p className="eyebrow text-left">chapter six</p>
+          <p className="eyebrow text-left">chapter five</p>
           <h2 className="section-title text-left">Birthday Wish Generator</h2>
           <AnimatePresence mode="wait">
             <motion.p key={index} className="mt-8 min-h-[12rem] text-[1.55rem] leading-9 text-white" initial={{ opacity: 0, y: 18, filter: "blur(10px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -12, filter: "blur(8px)" }} transition={{ duration: 0.42 }}>

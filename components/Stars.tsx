@@ -82,7 +82,7 @@ export default function Stars({ compliments }: { compliments: string[] }) {
   return (
     <section className="section-screen relative overflow-hidden px-4 py-[calc(env(safe-area-inset-top)+1.2rem)]">
       <div className="mx-auto max-w-md pt-8 text-center">
-        <p className="eyebrow">chapter five</p>
+        <p className="eyebrow">chapter four</p>
         <h2 className="section-title">Interactive Night Sky</h2>
         <p className="section-copy">Tap the stars. Each one carries something true.</p>
       </div>

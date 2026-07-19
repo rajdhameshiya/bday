@@ -28,7 +28,7 @@ export default function Letter({ text, signature }: { name: string; text: string
       <div className="mx-auto flex min-h-svh max-w-md items-center">
         <motion.div ref={ref} className="paper-panel relative w-full p-6" initial={{ opacity: 0, y: 28, rotateX: 8 }} whileInView={{ opacity: 1, y: 0, rotateX: 0 }} viewport={{ once: true, amount: 0.45 }} transition={{ duration: 0.75 }}>
           <div className="mb-5 flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#6d5f69]">private letter</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#6d5f69]">chapter three</p>
             <PenLine className="h-5 w-5 text-[#9b7b62]" />
           </div>
           <p className="min-h-[26rem] whitespace-pre-line font-serifish text-[1.35rem] leading-8 text-[#21191d]">

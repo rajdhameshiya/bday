@@ -10,16 +10,17 @@ export default function Magazine({ name }: { name: string }) {
   const inView = useInView(ref, { once: true, amount: 0.35 });
 
   return (
-    <section className="section-screen overflow-hidden px-4 py-[calc(env(safe-area-inset-top)+1.4rem)]">
-      <div className="mx-auto grid max-w-md gap-5 pt-8">
-        <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex items-end justify-between gap-4">
+    <section className="section-screen overflow-hidden px-4 py-[calc(env(safe-area-inset-top)+1rem)]">
+      <div className="magazine-shell mx-auto grid max-w-md gap-3">
+        <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex items-end justify-between gap-3">
           <div>
-            <p className="eyebrow text-left">special edition</p>
-            <h2 className="font-serifish text-[3.1rem] font-semibold leading-[.9] text-white">The Extraordinary Issue</h2>
+            <p className="eyebrow text-left">chapter two</p>
+            <h2 className="magazine-title font-serifish font-semibold text-white">The Extraordinary Issue</h2>
+            <p className="mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/42">special edition</p>
           </div>
-          <Crown className="mb-1 h-9 w-9 text-[#f6d58b]" />
+          <Crown className="mb-1 h-8 w-8 shrink-0 text-[#f6d58b]" />
         </motion.div>
-        <div className="grid grid-cols-[1.05fr_.95fr] gap-3">
+        <div className="magazine-layout grid gap-3">
           <motion.div className="magazine-cover" initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <div className="magazine-art" aria-hidden="true">
               <div className="magazine-moon" />
@@ -27,18 +28,18 @@ export default function Magazine({ name }: { name: string }) {
             </div>
             <span>{name}</span>
           </motion.div>
-          <div ref={ref} className="grid gap-3">
+          <div ref={ref} className="magazine-stats-grid grid gap-2">
             {magazineStats.slice(0, 3).map((stat, index) => (
               <StatCard key={stat.label} stat={stat} active={inView} delay={index * 80} />
             ))}
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="magazine-stats-grid grid gap-2">
           {magazineStats.slice(3).map((stat, index) => <StatCard key={stat.label} stat={stat} active={inView} delay={index * 120} wide />)}
         </div>
-        <motion.div className="glass-card flex items-center gap-3 p-4" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <div className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-[#f3b7cc]"><Smile className="h-5 w-5" /></div>
-          <p className="text-sm leading-6 text-white/72">A limited-run birthday cover story about a person with unreasonable amounts of heart.</p>
+        <motion.div className="glass-card magazine-note flex items-center gap-3 p-3" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-[#f3b7cc]"><Smile className="h-5 w-5" /></div>
+          <p className="text-[13px] leading-5 text-white/72">A limited-run birthday cover story about a person with unreasonable amounts of heart.</p>
         </motion.div>
       </div>
     </section>
@@ -62,7 +63,7 @@ function StatCard({ stat, active, delay = 0, wide = false }: { stat: { label: st
   }, [active, delay, stat.value]);
 
   return (
-    <motion.article className={`mag-card ${wide ? "min-h-[8rem]" : "min-h-[7.4rem]"}`} whileTap={{ scale: 0.98 }}>
+    <motion.article className={`mag-card ${wide ? "mag-card-wide" : ""}`} whileTap={{ scale: 0.98 }}>
       <Award className="h-4 w-4 text-[#f6d58b]" />
       <strong>{value}{stat.suffix}</strong>
       <span>{stat.label}</span>
